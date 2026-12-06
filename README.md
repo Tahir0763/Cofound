@@ -7,8 +7,8 @@ CS3014 Applied HCI · Phase 4 (high-fidelity design and working application) · 
 | | |
 |---|---|
 | Figma design + prototype | https://www.figma.com/design/1jF6HKEY5xqmPONDcW3s7K |
-| Desktop app (Windows) | `CoFound-Setup-1.0.0.exe` (installer) or `CoFound-1.0.0-portable.exe` — attach to a GitHub Release, see below |
-| Web version | _add your Render URL after deploying (see below)_ |
+| Desktop app (Windows) | **[Download from Releases](https://github.com/Tahir0763/Cofound/releases/latest)** — `CoFound-Setup-1.0.0.exe` (installer) or `CoFound-1.0.0-portable.exe` |
+| Web version | runs from this repository (`npm run build` then `npm start`), or deploy with `render.yaml` |
 | Test login | `demo@cofound.app` / `Demo2026` (created when `SEED_DEMO=true`) — or just click **Continue** and use it without an account |
 
 ---
@@ -67,12 +67,12 @@ The end-to-end suite checks both approval gates on the server, validation messag
 CoFound ships as a real desktop app (Electron 45), as planned in Phase 1: a native window with its own built-in server and SQLite database, so it needs no browser, terminal or internet connection except for the AI calls.
 
 - **Install:** run `CoFound-Setup-1.0.0.exe` (choose the folder, creates a desktop shortcut) — or just double-click `CoFound-1.0.0-portable.exe`. Windows SmartScreen may warn because the app is not code-signed: choose **More info → Run anyway**.
-- **Gemini key:** menu **AI → Set Gemini API key…**. The key is encrypted with Windows protected storage (Electron `safeStorage`) and never shown in the app. Without a key the app runs in demo mode.
+- **Gemini key:** the yellow *Demo mode* bar → **Connect Gemini**, or menu **AI → Set Gemini API key…**, or **Settings and Help → AI connection**. Get a free key at <https://aistudio.google.com/apikey>. The key is encrypted with Windows protected storage (Electron `safeStorage`) and never shown in the app. Without a key the app runs in demo mode.
 - **Data:** plans live in `%APPDATA%\CoFound\cofound.db` (menu **Help → Open data folder**). Downloads go straight to your Downloads folder with a Windows notification.
 - **Run from source:** `npm run desktop` · **Build the .exe files:** `npm run desktop:dist` → `desktop/release/`.
 - **Smoke test:** `node scripts/desktop-smoke.mjs desktop/release/win-unpacked/CoFound.exe`.
 
-The installer is about 130 MB, more than GitHub allows in a repository, so upload it as a **GitHub Release** asset (Releases → Draft a new release → attach the .exe files) or to Google Drive.
+The installer is about 130 MB, so it is published as a **GitHub Release** asset rather than committed to the repository.
 
 ## Deploy the web version (free) on Render
 
@@ -132,6 +132,16 @@ Gemini output is forced into JSON with a schema and then sanitised on the server
 - Only the idea fields are sent to Gemini — never the founder's name, email or other plans — and only after the AI Consent screen.
 
 ---
+
+## Design (theme v2) and Figma
+
+Midnight navy sidebar, electric-indigo → violet gradient for primary actions, teal and amber accents; every text colour pair passes WCAG 2.2 AA (see `client/src/styles/tokens.css`).
+The Figma file mirrors the app. To refresh it after changing the app, run the **CoFound Sync** plugin in Figma desktop: *Plugins → Development → Import plugin from manifest…* → `docs/figma/sync-plugin/manifest.json` → run. It recolours the 41 colour variables and replaces every screen frame with the latest screenshot from this repository.
+
+## Results that match the idea
+
+- In **demo mode** (no key) the agents return clearly labelled sample data chosen from 16 business types — useful for trying the interface, not for real planning.
+- With a **Gemini key**, every prompt starts with the founder’s own idea, customers and city, and CoFound checks each answer actually mentions that idea; if it drifts, the agent is asked again automatically (`server/src/agents/agents.ts`, tested in `relevance.test.ts`).
 
 ## Who built what
 
