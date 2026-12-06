@@ -6,7 +6,8 @@ CS3014 Applied HCI · Phase 4 (high-fidelity design and working application) · 
 
 | | |
 |---|---|
-| Figma design + prototype | https://www.figma.com/design/1jF6HKEY5xqmPONDcW3s7K |
+| Figma design file | https://www.figma.com/design/1jF6HKEY5xqmPONDcW3s7K |
+| Figma prototype | https://www.figma.com/proto/1jF6HKEY5xqmPONDcW3s7K/CoFound?node-id=2-425&starting-point-node-id=2%3A425 (flows: Onboarding, T1, T2, T3, T3b) |
 | Desktop app (Windows) | **[Download from Releases](https://github.com/Tahir0763/Cofound/releases/latest)** — `CoFound-Setup-1.0.0.exe` (installer) or `CoFound-1.0.0-portable.exe` |
 | Web version | runs from this repository (`npm run build` then `npm start`), or deploy with `render.yaml` |
 | Test login | `demo@cofound.app` / `Demo2026` (created when `SEED_DEMO=true`) — or just click **Continue** and use it without an account |
@@ -52,9 +53,9 @@ Open the URL, press **Continue**, take the 4-step tour (or skip it) and press **
 ### Tests
 
 ```bash
-npm test                                   # unit tests for the 12-month finance model
+npm test                                   # unit tests: 12-month finance model + idea-relevance check
 cd server && AI_MOCK=true MOCK_STEP_MS=30 PORT=8799 DB_PATH=:memory: npm start   # terminal 1
-cd server && npm run e2e                                                         # terminal 2: 36 API checks
+cd server && npm run e2e                                                         # terminal 2: 37 API checks
 npm run screenshots                        # drives every screen and state in Edge, saves docs/screenshots
 ```
 
@@ -121,7 +122,7 @@ cofound/
 5. **Financial Projections Agent** estimates *assumptions* only (unit cost, orders per week, rent, salaries …). CoFound computes the 12-month projection, break-even and funding need itself, so the founder can change any number in the **Assumption Editor** and see the effect immediately.
 6. **Project Manager Agent** compares the agents' prices. If they differ by 10% or more it raises a **disagreement** that the founder settles; then it writes the executive summary and assembles the report.
 
-Gemini output is forced into JSON with a schema and then sanitised on the server. The model is configurable (`GEMINI_MODEL`) and falls back to `gemini-2.5-flash` if unavailable; transient errors are retried and every failure is shown to the founder in plain words with **Try again**.
+Gemini output is forced into JSON with a schema and then sanitised on the server. The model is configurable (`GEMINI_MODEL`); if it is busy (503), over quota (429) or withdrawn (404), CoFound switches to the next model in `GEMINI_FALLBACK_MODELS`, and any failure that remains is shown to the founder in plain words with **Try again**.
 
 ### Security and privacy
 

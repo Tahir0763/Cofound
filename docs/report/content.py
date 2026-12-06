@@ -2,7 +2,7 @@
 """All report text for Phase 4. Text inside [[...]] is a placeholder the team must fill (rendered with yellow highlight)."""
 
 FIGMA_FILE = 'https://www.figma.com/design/1jF6HKEY5xqmPONDcW3s7K'
-FIGMA_PROTO = 'https://www.figma.com/proto/1jF6HKEY5xqmPONDcW3s7K'
+FIGMA_PROTO = 'https://www.figma.com/proto/1jF6HKEY5xqmPONDcW3s7K/CoFound?node-id=2-425&starting-point-node-id=2%3A425'
 
 MEMBERS = [
     ('24F-0815', 'Muhammad Jawad ul Hassan', 'BSCS-5F', 'Group leader. Front end (React screens, PixiJS Team Floor), Figma prototype flows, coordination'),
@@ -469,7 +469,7 @@ FEATURES = [
 ]
 
 COMPARE = [
-    ('All screens', 'Theme v2 colours in both: Figma variables and screen frames were synced with the CoFound Sync plugin (docs/figma/sync-plugin).', 'Colours changed after team review.', 'No — synced'),
+    ('All screens', 'Theme v2 colours in both: the 24 Figma colour variables, the 60 screen frames, the swatch labels and the cover were updated from the app (the CoFound Sync plugin in docs/figma/sync-plugin repeats this after future changes).', 'Colours changed after team review.', 'No — synced'),
     ('S-04 Home', 'Figma frame shows the three example plans; the app shows the founder’s own plans, live statuses and a menu that opens on click.', 'Figma prototype uses fixed example content.', 'No (intended)'),
     ('S-07 Team Floor', 'In the app the desks animate (typing dots, bobbing status bubble) and progress updates every 1.2 s; Figma frames are still images.', 'Animation is code-driven (PixiJS); Figma uses After-delay transitions instead.', 'No (intended)'),
     ('S-09 Approval Gate', 'Same layout and states. App approvals call the server and can really fail; Figma shows the error frame from a Try-again link.', 'Server behaviour cannot be prototyped.', 'No'),
