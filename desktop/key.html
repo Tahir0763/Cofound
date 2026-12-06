@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>Gemini API key</title>
+    <style>
+      body { margin: 0; padding: 28px; font: 15px/1.5 'Segoe UI', system-ui, sans-serif; color: #1b1d2e; background: #fff; }
+      h1 { font-size: 20px; margin: 0 0 6px; }
+      p { margin: 0 0 14px; color: #52566e; }
+      label { display: block; font-weight: 600; margin-bottom: 6px; }
+      input { width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #8b8fa8; border-radius: 10px; font: inherit; }
+      input:focus { outline: none; border-color: #4338ca; box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.18); }
+      .err { color: #b42318; font-weight: 600; min-height: 22px; margin-top: 6px; }
+      .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+      button { height: 44px; padding: 0 20px; border-radius: 10px; font: 600 15px 'Segoe UI', sans-serif; cursor: pointer; border: 1.5px solid #8b8fa8; background: #fff; }
+      button.primary { background: #4338ca; color: #fff; border-color: #4338ca; }
+      .note { font-size: 13px; }
+      a { color: #4338ca; }
+    </style>
+  </head>
+  <body>
+    <h1>Connect the Google Gemini API</h1>
+    <p>Paste your key from <b>aistudio.google.com/apikey</b>. Without a key, CoFound runs in demo mode with sample results.</p>
+    <form id="f">
+      <label for="k">Gemini API key</label>
+      <input id="k" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
+      <div class="err" id="e" role="alert"></div>
+      <p class="note" id="s"></p>
+      <div class="row">
+        <button type="button" id="c">Cancel</button>
+        <button type="submit" class="primary">Save and restart</button>
+      </div>
+    </form>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      window.cofoundKey.status().then((s) => {
+        $('s').textContent =
+          (s.hasKey ? 'A key is saved. Saving a new one replaces it. ' : '') +
+          (s.encrypted ? 'The key is encrypted with Windows protected storage and never shown in the app.' : 'Protected storage is not available on this computer; the key is stored in your user folder.');
+      });
+      $('c').onclick = () => window.close();
+      $('f').onsubmit = async (ev) => {
+        ev.preventDefault();
+        const v = $('k').value.trim();
+        if (!v) { $('e').textContent = 'Paste your key first.'; return; }
+        const r = await window.cofoundKey.save(v);
+        $('e').textContent = r.ok ? '' : r.message;
+        if (r.ok) $('s').textContent = 'Saved. CoFound is restarting…';
+      };
+      $('k').focus();
+    </script>
+  </body>
+</html>

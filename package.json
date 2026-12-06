@@ -1,0 +1,25 @@
+{
+  "name": "cofound",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CoFound — a multi-agent workspace for startup planning (CS3014 Applied HCI, Phase 4).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "npm install --include=dev && npm --prefix server install --include=dev && npm --prefix client install --include=dev",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client exec tsc -b",
+    "screenshots": "node scripts/screenshots.mjs",
+    "desktop": "npm --prefix desktop install && npm --prefix desktop run build:app && npm --prefix desktop start",
+    "desktop:dist": "npm --prefix desktop install && npm --prefix desktop run dist"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "playwright": "^1.65.1"
+  }
+}

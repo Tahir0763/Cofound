@@ -1,0 +1,78 @@
+/* CoFound design tokens v2 — one source of truth for colour, type, spacing and elevation.
+   Palette: midnight navy + electric indigo/violet, with teal and amber accents.
+   Every text pair below was checked against WCAG 2.2 AA (ratios in the comments; see report Section 2.1). */
+:root {
+  /* Brand */
+  --c-primary: #5b4cf0;        /* electric indigo: primary actions, links, active states — white text 5.62:1 */
+  --c-primary-hover: #4338ca;  /* pressed / hover — white text 7.90:1 */
+  --c-primary-2: #7c3aed;      /* violet end of the brand gradient — white text 5.70:1 */
+  --c-primary-tint: #eeedfe;   /* selected backgrounds — #4b3fe0 text 5.89:1 */
+  --c-primary-ink: #4b3fe0;    /* primary-coloured text on tints */
+  --c-secondary: #0b7a76;      /* teal accent, Source badges — white text 5.1:1 */
+  --c-secondary-tint: #e6f6f5;
+  --c-accent: #f59e0b;         /* amber highlight (decorative) */
+  --c-coral: #f0546e;          /* coral glow (decorative only, never text) */
+  --c-ink: #0e1430;            /* sidebar and hero navy — #e6e9f5 text 14.93:1 */
+  --grad-brand: linear-gradient(135deg, #5b4cf0 0%, #7c3aed 100%);
+  --grad-hero: linear-gradient(125deg, #0e1430 0%, #23215f 48%, #4b2fb8 100%);
+  --grad-side: linear-gradient(180deg, #0e1430 0%, #151b42 100%);
+
+  /* Neutrals */
+  --c-bg: #f5f7fb;             /* app background */
+  --c-surface: #ffffff;        /* cards, top bar, dialogs */
+  --c-surface-2: #f2f4fa;      /* table headers, quiet panels */
+  --c-text: #0b1020;           /* body text — 17.65:1 on bg */
+  --c-text-muted: #586179;     /* hints, captions — 5.76:1 on bg */
+  --c-border: #e6e9f2;         /* card borders (decorative) */
+  --c-border-strong: #8a92ad;  /* input borders — 3.09:1 non-text contrast */
+
+  /* Feedback (always paired with an icon and words, never colour alone) */
+  --c-error: #c0263b;   --c-error-bg: #fff1f3;   /* 5.34:1 on tint */
+  --c-success: #08805a; --c-success-bg: #e9fbf3; /* 4.61:1 on tint */
+  --c-warning: #b4530a; --c-warning-bg: #fff7e8; /* 4.72:1 on tint */
+  --c-info: #1d62d6;    --c-info-bg: #eef5ff;    /* 5.08:1 on tint */
+  --c-disabled-bg: #eceef4; --c-disabled-text: #6b7186; /* 4.18:1 (disabled is exempt, kept readable) */
+
+  /* Agent identities */
+  --c-agent-market: #0b7a76;
+  --c-agent-business: #5145e5;
+  --c-agent-finance: #c2560c;
+  --c-agent-pm: #c0306b;
+
+  /* Type scale (Inter) */
+  --font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-display: 32px;
+  --fs-h1: 28px;
+  --fs-h2: 20px;
+  --fs-h3: 17px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 13px;
+  --lh: 1.5;
+
+  /* 8-point spacing */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px; --s-8: 48px; --s-9: 64px;
+
+  /* Shape and elevation */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(14, 20, 48, 0.05), 0 1px 3px rgba(14, 20, 48, 0.04);
+  --shadow-2: 0 10px 24px -8px rgba(14, 20, 48, 0.14), 0 2px 6px -2px rgba(14, 20, 48, 0.06);
+  --shadow-3: 0 24px 48px -12px rgba(14, 20, 48, 0.28), 0 8px 16px -8px rgba(14, 20, 48, 0.12);
+  --shadow-glow: 0 8px 22px -6px rgba(91, 76, 240, 0.55);
+  --focus: 0 0 0 3px #ffffff, 0 0 0 5px var(--c-primary);
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --topbar-h: 64px;
+  --tap: 44px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; }
+}
+.reduce-motion { --t-fast: 0ms; --t-med: 0ms; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }

@@ -1,0 +1,67 @@
+{
+  "name": "cofound-desktop",
+  "version": "1.0.0",
+  "description": "CoFound \u00e2\u20ac\u201d AI teammates for startup planning (desktop app)",
+  "main": "main.cjs",
+  "scripts": {
+    "build:app": "node prepare.mjs",
+    "start": "electron .",
+    "dist": "node prepare.mjs && electron-builder --win nsis portable"
+  },
+  "author": "CoFound team (FAST-NUCES CS3014)",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "productName": "CoFound",
+  "private": true,
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "docx": "^9.16.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pdfkit": "^0.21.0",
+    "zod": "^4.6.7"
+  },
+  "build": {
+    "appId": "pk.edu.nu.cofound",
+    "productName": "CoFound",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload-key.cjs",
+      "key.html",
+      "assets/**/*",
+      "app/**/*",
+      "package.json",
+      "preload-main.cjs"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "CoFound",
+      "artifactName": "CoFound-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "CoFound-${version}-portable.exe"
+    }
+  }
+}

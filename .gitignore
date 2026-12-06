@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+server/data/
+server/data-shots/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+desktop/app/
+desktop/release/

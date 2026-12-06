@@ -1,0 +1,26 @@
+# One-click deploy on Render (https://render.com): New → Blueprint → select this repo.
+services:
+  - type: web
+    name: cofound
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false # paste your key in the Render dashboard; never commit it
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+      - key: MOCK_STEP_MS
+        value: "1600"
+      - key: DB_PATH
+        value: ./data/cofound.db
